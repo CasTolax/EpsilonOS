@@ -180,6 +180,7 @@ UPROGS=\
 	$U/_uhartid\
 	$U/_whoamiu\
 	$U/_donut\
+	$U/_text\
 
 # I delete the normal README, so ı make another README.md.
 # And, compile normaly! (solved)
