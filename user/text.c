@@ -1,7 +1,7 @@
 
 
 /*
-    By CasTolax 4/12/26
+    By CasTolax 4-5/12/26
 */
 
 #include "kernel/types.h"
@@ -11,6 +11,7 @@
 
 #include "text.h"
 
+// Read the user input
 void PickCharOne(char textone[], int size)
 {
     int n = read(0, textone, size - 1);
@@ -23,27 +24,38 @@ void PickCharOne(char textone[], int size)
     printf("INPUT: %s\n", textone);
 }
 
+// Calculating char bytes
 void CNT(char text[])
 {
    int length = strlen(text);
    printf("%d byte\n",length);
 }
 
-int main(void)
+int editor(void)
 {   
-    char input[250];
-    
+    int n = read(0,FileName,1);
+
+    if (n > 0)
+        FileName[n] = '\0';
+    else
+        FileName[0] = '\0';
+
+    printf("print the file name: \n\n");
+    PickCharOne(FileName,sizeof(FileName));
+
+    // Debug
+    CNT(FileName);
+    printf("DEBUG: %s",FileName);
+    exit(0);
+}
+
+int main(void)
+{  
+    editor();
+
     printf("Print someting!\n\n");
-
-    PickCharOne(input,sizeof(input));
-    CNT(input);
-
-    if(sizeof(input) == 250)
-    {
-        printf("250 byte is the barrier of memory!\n");
-    }
-
-    printf("Hello World! \n");
+    PickCharOne(buffer,sizeof(buffer));
+    CNT(buffer);
 
     exit(0);
 }
